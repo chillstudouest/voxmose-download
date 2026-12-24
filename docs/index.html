@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vox, a voice assistant that uses your Mac for you</title>
+<meta name="description" content="Say what you want and Vox does it on your Mac: it clicks, types, browses and handles files. Free on your Mac, or with your Claude API key.">
+<meta name="theme-color" content="#141414">
+<link rel="canonical" href="https://chillstudouest.github.io/voxmose-download/">
+<link rel="icon" href="icon.png">
+<meta property="og:title" content="Vox: talk to your Mac">
+<meta property="og:description" content="A voice assistant that uses your Mac for you. Free on your Mac, or with your Claude API key.">
+<meta property="og:image" content="https://chillstudouest.github.io/voxmose-download/share.jpg">
+<meta property="og:url" content="https://chillstudouest.github.io/voxmose-download/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+:root{--ground:#141414;--raised:#20201f;--line:#3a3a38;--ink:#f4f4f2;--soft:#b4b4ae;--gold:#ffcc0a;color-scheme:dark}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--ground);color:var(--ink);font:400 18px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{width:min(1120px,100% - 48px);margin-inline:auto}
+a{color:inherit;text-underline-offset:5px;text-decoration-thickness:1px;text-decoration-color:#6d6d68;transition:text-decoration-color .15s}
+a:hover{text-decoration-color:var(--gold)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:4px;border-radius:6px}
+.skip{position:absolute;left:24px;top:-80px;background:var(--gold);color:#141414;padding:12px 18px;border-radius:10px;z-index:2}
+.skip:focus{top:16px}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:80px}
+.mark{display:flex;align-items:center;gap:10px;font-size:21px;font-weight:650;letter-spacing:-.01em;text-decoration:none}
+.mark img{width:34px;height:34px}
+nav{display:flex;gap:28px;font-size:16px}
+nav a{text-decoration:none;color:var(--soft);padding:11px 0;transition:color .15s}
+nav a:hover{color:var(--ink)}
+h1{font-size:clamp(56px,8.4vw,104px);line-height:1;letter-spacing:-.045em;font-weight:700}
+h2{font-size:clamp(34px,4.4vw,52px);line-height:1.08;letter-spacing:-.032em;font-weight:680;text-wrap:balance}
+.hero .wrap{display:grid;grid-template-columns:1.05fr 1fr;align-items:center;gap:32px;min-height:min(760px,100svh - 80px);padding-bottom:56px}
+.hero p{font-size:21px;line-height:1.5;color:var(--soft);max-width:31em;margin-top:28px;text-wrap:pretty}
+.get{display:inline-flex;align-items:center;min-height:56px;padding:0 28px;background:var(--gold);color:#141414;border-radius:14px;font-size:19px;font-weight:650;text-decoration:none;transition:background .15s,transform .1s}
+.get:hover{background:#ffd940}
+.get:active{transform:scale(.98)}
+.hero .get{margin-top:36px}
+.hero .needs{font-size:16px;margin-top:18px}
+.orb{position:relative;justify-self:end;width:100%;max-width:560px}
+.orb video{display:block;width:100%;aspect-ratio:1;mask-image:radial-gradient(closest-side,#000 82%,transparent);-webkit-mask-image:radial-gradient(closest-side,#000 82%,transparent)}
+.orb button{position:absolute;left:50%;bottom:0;translate:-50% 0;display:flex;align-items:center;gap:10px;min-height:44px;padding:0 16px;background:none;border:0;color:var(--soft);font:inherit;font-size:17px;cursor:pointer;transition:color .15s}
+.orb button:hover{color:var(--ink)}
+.orb svg{width:12px;height:12px;fill:currentColor}
+.orb .play,.orb.still .pause{display:none}.orb.still .play{display:block}
+#state{min-width:4.6em;text-align:left}
+main>section+section{padding-block:clamp(72px,10vw,128px);border-top:1px solid var(--line)}
+.say{list-style:none;padding:0;margin-top:44px}
+.say li{font-size:clamp(22px,2.7vw,32px);line-height:1.3;letter-spacing:-.015em;padding:20px 0;border-top:1px solid var(--line)}
+.say li:first-child{border-top:0;padding-top:0}
+.notch{display:block;width:100%;height:auto;margin-top:48px;border-radius:20px}
+.after{color:var(--soft);max-width:40em;margin-top:28px}
+.modes{width:100%;border-collapse:collapse;margin-top:44px;text-align:left}
+.modes th,.modes td{padding:20px 32px 20px 0;border-bottom:1px solid var(--line);vertical-align:top;font-weight:400}
+.modes thead th{font-size:25px;font-weight:650;letter-spacing:-.015em;width:38%}
+.modes thead td{width:24%}
+.modes tbody th{color:var(--soft)}
+.modes :is(th,td):last-child{padding-right:0}
+ol{list-style:none;counter-reset:n;padding:0;margin-top:48px;display:grid;grid-template-columns:repeat(3,1fr);gap:40px}
+ol li{counter-increment:n}
+ol li::before{content:counter(n);display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:#4a3f12;color:var(--gold);font-weight:650;font-size:20px;margin-bottom:22px}
+h3{font-size:23px;line-height:1.3;letter-spacing:-.012em;font-weight:650;margin-bottom:8px}
+ol p{color:var(--soft)}
+.install .get{margin-top:52px}
+footer{border-top:1px solid var(--line)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 32px;padding-block:36px;font-size:16px;color:var(--soft)}
+footer a{padding:10px 0}
+@media (max-width:860px){
+ .hero .wrap{grid-template-columns:1fr;gap:16px;min-height:0;padding-top:24px}
+ .orb{justify-self:center;max-width:360px;margin-top:-52px}.orb button{bottom:14px}
+ ol{grid-template-columns:1fr;gap:36px}
+}
+@media (max-width:640px){
+ .hero p{font-size:19px}.get{display:flex;justify-content:center}
+ nav{gap:20px}
+ .notch{height:260px;object-fit:cover;object-position:22% 50%}
+ .modes,.modes tbody,.modes tr,.modes td,.modes th{display:block;width:auto}
+ .modes thead{display:none}
+ .modes tr{padding:22px 0;border-bottom:1px solid var(--line)}
+ .modes tbody :is(th,td){border:0;padding:0}
+ .modes tbody th{margin-bottom:10px}
+ .modes td+td{margin-top:12px}
+ .modes td::before{content:attr(data-mode);display:block;font-weight:650}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap">
+ <a class="mark" href="#main"><img src="icon.png" alt="" width="34" height="34">Vox</a>
+ <nav aria-label="Main"><a href="#modes">Two modes</a><a href="#install">Install</a></nav>
+</div></header>
+<main id="main">
+<section class="hero"><div class="wrap">
+ <div>
+  <h1>Talk to your&nbsp;Mac.</h1>
+  <p>Vox is a voice assistant that uses your Mac for you. Say what you want in plain words, and it clicks, types, browses and handles your files.</p>
+  <a class="get" href="https://github.com/chillstudouest/voxmose-download/releases/latest/download/Vox.dmg">Download Vox for Mac</a>
+  <p class="needs">Apple silicon, macOS 15.2 or later. About 900 MB.</p>
+ </div>
+ <div class="orb" id="orb">
+  <video src="orb.mp4" poster="orb.jpg" width="720" height="720" muted loop playsinline preload="auto" aria-label="The Vox orb, listening, thinking, then acting"></video>
+  <button type="button" id="hold" aria-label="Pause the animation"><svg class="pause" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1h3v10H2zM7 1h3v10H7z"/></svg><svg class="play" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 0l9 6-9 6z"/></svg><span id="state">Listening</span></button>
+ </div>
+</div></section>
+<section aria-labelledby="say"><div class="wrap">
+ <h2 id="say">Things to say</h2>
+ <ul class="say">
+  <li>“Circle the cheapest lamp on this page.”</li>
+  <li>“Put the PDFs from my desktop in a folder called Invoices.”</li>
+  <li>“In the background, compare three energy providers.”</li>
+  <li>“Every morning at 8, tell me the weather in Lyon.”</li>
+ </ul>
+ <img class="notch" src="notch.png" width="1560" height="560" loading="lazy" alt="The Vox panel, open from the notch: one task is running, another is done">
+ <p class="after">Long jobs run in the background and live in the notch. Say “Pause Vox” and it waits for “OK Vox”.</p>
+</div></section>
+<section id="modes" aria-labelledby="modes-title"><div class="wrap">
+ <h2 id="modes-title">On your Mac, or with Claude</h2>
+ <table class="modes">
+  <thead><tr><td></td><th scope="col">Local</th><th scope="col">Claude API key</th></tr></thead>
+  <tbody>
+   <tr><th scope="row">Price</th><td data-mode="Local">Free</td><td data-mode="Claude API key">About $0.004 per request, paid to Anthropic</td></tr>
+   <tr><th scope="row">Model</th><td data-mode="Local">Qwen3.5 4B, on your Mac</td><td data-mode="Claude API key">Claude Haiku 5.5, then Sonnet 5.6 when it gets hard</td></tr>
+   <tr><th scope="row">Right action chosen</th><td data-mode="Local">82 of 100 test requests</td><td data-mode="Claude API key">92 of the same 100</td></tr>
+   <tr><th scope="row">What leaves your Mac</th><td data-mode="Local">Web searches and the pages it opens</td><td data-mode="Claude API key">Your words, a picture of your screen, recent exchanges</td></tr>
+   <tr><th scope="row">Memory</th><td data-mode="Local">16 GB or more</td><td data-mode="Claude API key">Vox uses about 3 GB</td></tr>
+  </tbody>
+ </table>
+ <p class="after">In both modes, your voice is transcribed on your Mac and the recording never leaves it. You can switch in Settings. Measured on a MacBook Pro with M5 Pro and 24 GB: <a href="https://github.com/chillstudouest/voxmose-download#benchmarks">see all the benchmarks</a>.</p>
+</div></section>
+<section id="install" class="install" aria-labelledby="install-title"><div class="wrap">
+ <h2 id="install-title">Install Vox</h2>
+ <ol>
+  <li><h3>Drag it to Applications</h3><p>Open the file you downloaded and drop Vox in the folder. The app is notarized by Apple.</p></li>
+  <li><h3>Choose a mode</h3><p>Vox asks at the first launch. For Claude, you paste your own <a href="https://platform.claude.com/settings/keys">API key</a>.</p></li>
+  <li><h3>Allow and wait once</h3><p>macOS asks for three permissions. Vox then downloads its speech models, 2.8 GB, and 3.1 GB more for the local mode.</p></li>
+ </ol>
+ <a class="get" href="https://github.com/chillstudouest/voxmose-download/releases/latest/download/Vox.dmg">Download Vox for Mac</a>
+ <p class="after">Vox is told to ask you before it sends, pays or deletes. That is an instruction to the model, not a lock, so keep an eye on anything that matters.</p>
+</div></section>
+</main>
+<footer><div class="wrap"><a href="https://github.com/chillstudouest/voxmose-download">GitHub</a><a href="https://github.com/chillstudouest/voxmose-download/blob/main/CHANGELOG.md">What’s new</a><a href="https://github.com/chillstudouest/voxmose-download#how-it-works">How it works</a></div></footer>
+<script>
+const orb=document.getElementById("orb"),film=orb.querySelector("video"),hold=document.getElementById("hold"),state=document.getElementById("state")
+// The film: 3.5 s listening, 3.5 s thinking, 3 s acting.
+const tell=()=>{const t=film.currentTime,w=t<3.5?"Listening":t<7?"Thinking":"Acting";if(state.textContent!==w)state.textContent=w}
+const show=()=>{orb.classList.toggle("still",film.paused);hold.setAttribute("aria-label",film.paused?"Play the animation":"Pause the animation")}
+film.addEventListener("timeupdate",tell);film.addEventListener("play",show);film.addEventListener("pause",show)
+hold.addEventListener("click",()=>film.paused?film.play():film.pause())
+show();if(!matchMedia("(prefers-reduced-motion:reduce)").matches)film.play().catch(()=>{})
+</script>
+</body>
+</html>
