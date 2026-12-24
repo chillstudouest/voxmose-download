@@ -4,11 +4,11 @@
 
 ### [Download Vox for Mac](https://github.com/chillstudouest/voxmose-download/releases/latest/download/Vox.dmg)
 
-Apple silicon, macOS 15.2 or later. **Version 0.1 works with your own [Claude API key](https://platform.claude.com/settings/keys).** The local mode below already runs in our development version and is not in this download yet.
+Apple silicon, macOS 15.2 or later. **Run it free on your Mac, or with your own [Claude API key](https://platform.claude.com/settings/keys).** You choose at the first launch and can switch in Settings.
 
 ## Two ways to run it
 
-| | **Local** (not in 0.1) | **Claude API key** |
+| | **Local** (16 GB of memory or more) | **Claude API key** |
 |---|---|---|
 | Who thinks | Qwen3.5 4B, on your Mac | Claude Haiku 5.5, then Sonnet 5.6 when it gets hard |
 | Price | free | about $0.004 per request |
